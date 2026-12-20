@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f0c" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Biuro Św. Mikołaja – Portal Agentów</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0f0c'/%3E%3Ctext x='4' y='24' font-family='monospace' font-size='18' fill='%23ffcf4a'%3E%26gt%3B_%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div id="glitch-overlay" class="glitch-overlay" hidden aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="header">
+      <button type="button" id="logo-btn" class="logo" aria-label="Biuro Świętego Mikołaja">
+        <span class="logo-mark" aria-hidden="true">&gt;_</span>
+        <span class="logo-text">BIURO ŚW. MIKOŁAJA</span>
+      </button>
+      <button type="button" id="menu-btn" class="icon-btn" aria-label="Menu scen" hidden>
+        <span aria-hidden="true">☰</span>
+      </button>
+    </header>
+
+    <div id="scene-bar" class="scene-bar" hidden></div>
+
+    <main id="main" class="main"></main>
+
+    <footer id="gate-bar" class="gate-bar" hidden>
+      <label id="gate-label" class="gate-label" for="gate-input">HASŁO</label>
+      <div class="gate-row">
+        <input
+          id="gate-input"
+          class="gate-input"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="go"
+        />
+        <button type="button" id="gate-submit" class="btn accent" aria-label="Zatwierdź">OK</button>
+      </div>
+      <p id="gate-feedback" class="gate-feedback" role="status" aria-live="assertive"></p>
+    </footer>
+  </div>
+
+  <nav id="scene-menu" class="scene-menu" hidden aria-label="Odblokowane sceny">
+    <div class="scene-menu-inner">
+      <div class="scene-menu-head">
+        <span>ODBLOKOWANE AKTA</span>
+        <button type="button" id="menu-close" class="icon-btn" aria-label="Zamknij menu">×</button>
+      </div>
+      <ul id="scene-menu-list" class="scene-menu-list"></ul>
+    </div>
+  </nav>
+
+  <aside id="elf-chat" class="elf-chat">
+    <button type="button" id="elf-toggle" class="elf-toggle" aria-expanded="false" aria-label="Czat z Pierniczkiem">
+      <span class="elf-mark" aria-hidden="true">◆</span> Pierniczek
+      <span id="elf-badge" class="elf-badge" hidden>0</span>
+    </button>
+    <div id="elf-panel" class="elf-panel" hidden>
+      <div class="elf-head">
+        <span>PODPOWIEDŹ PIERNICZKA</span>
+        <button type="button" id="elf-close" class="icon-btn" aria-label="Zamknij czat">×</button>
+      </div>
+      <div id="elf-messages" class="elf-messages"></div>
+      <div class="elf-actions">
+        <button type="button" id="elf-ask" class="btn accent elf-ask">Zapytaj o podpowiedź</button>
+      </div>
+    </div>
+  </aside>
+
+  <button type="button" id="skip-btn" class="skip-btn" hidden>Pomiń</button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
